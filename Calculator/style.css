@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(246, 130, 31, 0.14), transparent 28%),
+    radial-gradient(circle at 85% 85%, rgba(250, 173, 20, 0.08), transparent 25%),
+    #0b1120;
+  font-family: "JetBrains Mono", Consolas, monospace;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(246, 130, 31, 0.55);
+  outline-offset: 3px;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 36px 16px;
+  display: grid;
+  place-items: center;
+}
+
+.layout {
+  width: min(100%, 730px);
+  display: grid;
+  grid-template-columns: minmax(340px, 430px) minmax(220px, 286px);
+  gap: 14px;
+  align-items: start;
+}
+
+.calculator,
+.history {
+  padding: 28px;
+  border: 1px solid #29354a;
+  border-top: 4px solid #f6821f;
+  border-radius: 24px;
+  background: #111827;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+}
+
+.top,
+.history-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.label {
+  margin: 0 0 4px;
+  color: #f6821f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+}
+
+.history-clear {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #faae40;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.display {
+  min-height: 120px;
+  margin: 24px 0 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 17px;
+  border: 1px solid #29354a;
+  background: #070d19;
+  text-align: right;
+}
+
+.display span {
+  min-height: 18px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.display output {
+  overflow: hidden;
+  color: #f8fafc;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: clamp(38px, 12vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  min-height: 60px;
+  border: 0;
+  border-radius: 14px;
+  border: 1px solid #2d3a50;
+  background: #1e293b;
+  cursor: pointer;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 19px;
+  font-weight: 700;
+  transition: transform 100ms ease, filter 100ms ease;
+}
+
+.key:hover {
+  filter: brightness(1.15);
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.utility {
+  background: #334155;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.operator {
+  border-color: #f6821f;
+  background: #f6821f;
+  color: #111827;
+}
+
+.equals {
+  grid-row: span 2;
+  border-color: #faae40;
+  background: #faae40;
+  color: #111827;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.history {
+  height: 598px;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-top {
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #29354a;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 17px;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.empty[hidden] {
+  display: none;
+}
+
+.history-list {
+  min-height: 0;
+  flex: 1;
+  margin: 14px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: #f6821f #1e293b;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.history-list:empty {
+  display: none;
+}
+
+.history-list li {
+  padding: 11px 2px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #29354a;
+  color: #cbd5e1;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+}
+
+.history-list strong {
+  color: #faae40;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 12px;
+    align-items: start;
+  }
+
+  .layout {
+    width: min(100%, 430px);
+    grid-template-columns: 1fr;
+  }
+
+  .calculator {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .display {
+    min-height: 108px;
+  }
+
+  .key {
+    min-height: 55px;
+  }
+
+  .history {
+    height: 230px;
+    padding: 20px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+}
